@@ -1,0 +1,10 @@
+# 编译产物
+openwrt/
+release/
+bin/
+
+# 临时文件
+*.swp
+*.swo
+*~
+.DS_Store
