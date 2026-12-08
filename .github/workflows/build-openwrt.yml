@@ -36,11 +36,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: debian:12
+      image: debian:11
     name: 编译 ${{ inputs.branch }} • ${{ github.ref_name }}
 
     steps:
-      - name: 初始化容器环境（Debian 12）
+      - name: 初始化容器环境（Debian 11）
         run: |
           apt update -y
           apt full-upgrade -y
