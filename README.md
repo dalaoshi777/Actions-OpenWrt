@@ -1,8 +1,6 @@
 # Actions-OpenWrt
 
-基于 GitHub Actions 的 ImmortalWrt 固件自动编译项目，支持手动触发编译，完全自定义。
-
-> 源码使用 [ImmortalWrt](https://github.com/immortalwrt/immortalwrt)（天灵官方分支），默认分支为 `master`。
+基于 GitHub Actions 的 OpenWrt 固件自动编译项目，支持手动触发编译，完全自定义。默认源码为 [ImmortalWrt](https://github.com/immortalwrt/immortalwrt)（天灵官方），用户也可自行指定其他仓库地址。
 
 ## 快速开始
 
@@ -25,7 +23,8 @@
 
 | 参数 | 说明 | 默认值 |
 |------|------|--------|
-| 分支 | ImmortalWrt 源码分支 | `master` |
+| 源码仓库 | 源码仓库地址（支持任意 OpenWrt 衍生版） | `https://github.com/immortalwrt/immortalwrt.git` |
+| 分支 | 源码分支 | `master` |
 | LAN IP | 固件 LAN 口 IP | `192.168.1.1` |
 | 用户名 | 登录用户名 | `root` |
 | 密码 | 登录密码 | `password` |

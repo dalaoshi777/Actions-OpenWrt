@@ -6,8 +6,13 @@ permissions:
 on:
   workflow_dispatch:
     inputs:
+      repo_url:
+        description: '源码仓库地址'
+        required: true
+        type: string
+        default: 'https://github.com/immortalwrt/immortalwrt.git'
       branch:
-        description: 'OpenWrt 源码分支'
+        description: '源码分支'
         required: true
         type: string
         default: 'master'
@@ -48,10 +53,10 @@ jobs:
             libfuse-dev \
             libtool-bin cmake
 
-      - name: 克隆 ImmortalWrt 源码
+      - name: 克隆源码
         run: |
           git clone --depth 1 -b ${{ inputs.branch }} \
-            https://github.com/immortalwrt/immortalwrt.git openwrt
+            ${{ inputs.repo_url }} openwrt
 
       - name: 更新 feeds
         working-directory: openwrt
@@ -88,7 +93,8 @@ jobs:
       - name: 显示编译信息
         run: |
           echo "=============================="
-          echo "OpenWrt 分支: ${{ inputs.branch }}"
+          echo "源码仓库: ${{ inputs.repo_url }}"
+          echo "分支: ${{ inputs.branch }}"
           echo "LAN IP: ${{ inputs.lan_ip }}"
           echo "用户名: ${{ inputs.username }}"
           echo "=============================="
@@ -124,6 +130,7 @@ jobs:
 
           | 项目 | 值 |
           |------|-----|
+          | 源码仓库 | ${{ inputs.repo_url }} |
           | 分支 | ${{ inputs.branch }} |
           | LAN IP | ${{ inputs.lan_ip }} |
           | 用户名 | ${{ inputs.username }} |
