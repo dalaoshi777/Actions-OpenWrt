@@ -36,16 +36,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: debian:11
+      image: debian:13
     name: 编译 ${{ inputs.branch }} • ${{ github.ref_name }}
 
     steps:
-      - name: 初始化容器环境（Debian 11）
+      - name: 初始化容器环境（Debian 13）
         run: |
-          # Debian 11 已停止维护，切到归档镜像源
-          sed -i 's|deb.debian.org|archive.debian.org|g' /etc/apt/sources.list
-          sed -i '/security/d' /etc/apt/sources.list
-          sed -i '/updates/d' /etc/apt/sources.list
           apt update -y
           apt install -y ca-certificates curl git
 
