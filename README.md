@@ -51,6 +51,18 @@
 
 你可以按需修改 `custom.sh` 添加更多自定义设置。
 
+## 权限配置
+
+本项目**无需手动创建任何 Token**。Release 发布使用的是 GitHub Actions 内置的 `GITHUB_TOKEN`，工作流中已显式声明 `contents: write` 权限。
+
+但需要确认仓库的 Actions 权限设置为「读写」：
+
+1. 进入仓库 **Settings** → **Actions** → **General**
+2. 在 **Workflow permissions** 中选择 **Read and write permissions**
+3. 点击 **Save**
+
+> 如果选择的是 Fork 仓库，默认权限可能为只读，需要手动改为读写。
+
 ## 注意事项
 
 - 首次编译需下载大量源码包，耗时较长，请耐心等待
