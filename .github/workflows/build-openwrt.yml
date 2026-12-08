@@ -42,8 +42,11 @@ jobs:
     steps:
       - name: 初始化容器环境（Debian 11）
         run: |
+          # Debian 11 已停止维护，切到归档镜像源
+          sed -i 's|deb.debian.org|archive.debian.org|g' /etc/apt/sources.list
+          sed -i '/security/d' /etc/apt/sources.list
+          sed -i '/updates/d' /etc/apt/sources.list
           apt update -y
-          apt full-upgrade -y
           apt install -y ca-certificates curl git
 
       - name: 检出自定义配置仓库
@@ -52,7 +55,6 @@ jobs:
       - name: 安装编译依赖
         run: |
           apt update -y
-          apt full-upgrade -y
           apt install -y \
             ack antlr3 asciidoc autoconf automake autopoint binutils bison \
             build-essential bzip2 ccache clang cmake cpio curl device-tree-compiler \
