@@ -38,6 +38,8 @@ jobs:
     container:
       image: debian:13
     name: 编译 ${{ inputs.branch }} • ${{ github.ref_name }}
+    env:
+      FORCE_UNSAFE_CONFIGURE: 1
 
     steps:
       - name: 初始化容器环境（Debian 13）
