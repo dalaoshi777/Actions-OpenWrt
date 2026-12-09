@@ -34,26 +34,17 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    container:
-      image: debian:13
+    runs-on: ubuntu-24.04
     name: 编译 ${{ inputs.branch }} • ${{ github.ref_name }}
-    env:
-      FORCE_UNSAFE_CONFIGURE: 1
 
     steps:
-      - name: 初始化容器环境（Debian 13）
-        run: |
-          apt update -y
-          apt install -y ca-certificates curl git
-
       - name: 检出自定义配置仓库
         uses: actions/checkout@v4
 
       - name: 安装编译依赖
         run: |
-          apt update -y
-          apt install -y \
+          sudo apt update -y
+          sudo apt install -y \
             ack antlr3 asciidoc autoconf automake autopoint binutils bison \
             build-essential bzip2 ccache clang cmake cpio curl device-tree-compiler \
             ecj fastjar flex gawk gettext gcc-multilib g++-multilib git gnutls-dev \
@@ -90,7 +81,7 @@ jobs:
       - name: 应用自定义设置（LAN IP / 用户名 / 密码）
         working-directory: openwrt
         run: |
-          bash ../custom.sh \
+          bash ${{ github.workspace }}/custom.sh \
             "${{ inputs.lan_ip }}" \
             "${{ inputs.password }}" \
             "${{ inputs.username }}"
